@@ -92,6 +92,9 @@ progress{width:100%;height:10px;appearance:none;border:0;border-radius:5px;backg
 progress::-webkit-progress-bar{background:var(--pale)}progress::-webkit-progress-value{background:var(--navy)}progress::-moz-progress-bar{background:var(--navy)}
 #toast{position:fixed;left:16px;right:16px;bottom:24px;margin:auto;max-width:520px;background:var(--ink);color:#fff;border-radius:16px;padding:14px 8px 14px 18px;display:flex;align-items:center;gap:8px;z-index:9}
 #toast span{flex:1;overflow-wrap:anywhere}
+.new{display:grid;grid-template-columns:1fr 48px;gap:8px;align-items:center;background:#fff;border:2px solid var(--yellow);border-radius:18px;padding:12px 12px 16px 16px}
+.new b{font-size:18px}.new p{color:var(--muted);font-size:15px}
+.new .btn{grid-column:1/-1;width:auto;margin-right:4px;text-decoration:none}
 </style>
 </head>
 <body>
@@ -116,6 +119,7 @@ progress::-webkit-progress-bar{background:var(--pale)}progress::-webkit-progress
 <section class="view" id="v-home">
 <header class="brand"><svg aria-hidden="true"><use href="#logo"/></svg><h1>Dosyala</h1></header>
 <main>
+<div class="new" id="new" hidden><div><b>Yeni sürüm yayında!</b><p>Play Store'dan güncelleyebilirsin 🗂️</p></div><button class="ib" id="new-x" aria-label="Kapat"><svg class="i"><use href="#x"/></svg></button><a class="btn" href="https://play.google.com/store/apps/details?id=com.dosyala.pdf">Güncelle</a></div>
 <button class="btn" id="open-pdf" style="min-height:64px"><svg class="i"><use href="#open"/></svg>PDF aç</button>
 <h2>Dönüştür ve birleştir</h2>
 <div class="tiles">
@@ -505,6 +509,10 @@ $('d-save').onclick = async () => { const r = result; if (r.files.length === 1) 
 $('d-share').onclick = () => share(result.files);
 $('d-open').onclick = () => openReader(result.files[0]);
 $('d-home').onclick = () => go('home');
+// Güncelleme kartı: kapatan kişi aynı sürüm için bir daha görmez. Yeni sürümde SURUM değişir.
+const SURUM = '1.1.0';
+try { $('new').hidden = localStorage.getItem('kart') === SURUM; } catch { $('new').hidden = false; }
+$('new-x').onclick = () => { $('new').hidden = true; try { localStorage.setItem('kart', SURUM); } catch {} };
 $('open-pdf').onclick = () => pick('f-pdf', f => openReader(f[0]));
 if (!canShare([new File(['a'], 'a.pdf', { type: 'application/pdf' })])) { $('r-share').lastElementChild.textContent = 'İndir'; $('r-share').querySelector('use').setAttribute('href', '#save'); }
 }
